@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Chen — AI Systems Engineer</title>
+    <meta name="description" content="Building intelligent systems for the next era of software. AI engineer and researcher focused on frontier model architecture, autonomous agents, and human-AI collaboration.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'matte-black': '#0a0a0a',
+                        'graphite': '#1a1a1a',
+                        'charcoal': '#141414',
+                        'electric-blue': '#4a90d9',
+                        'violet-soft': '#8b7dd4',
+                        'emerald-soft': '#5bb5a0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #0a0a0a; color: #f5f5f5; overflow-x: hidden; }
+        ::selection { background: rgba(74, 144, 217, 0.3); color: #f5f5f5; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.06); }
+        .glass-strong { background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255, 255, 255, 0.12); }
+        .text-gradient { background: linear-gradient(135deg, #f5f5f5, #8a8a8a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .text-gradient-blue { background: linear-gradient(135deg, #6bb3ff, #4a90d9); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        #neural-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(100px); animation: orbFloat 8s ease-in-out infinite; }
+        @keyframes orbFloat { 0%, 100% { transform: scale(1); opacity: 0.3; } 50% { transform: scale(1.2); opacity: 0.5; } }
+        .fade-in-up { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+        .stagger-7 { transition-delay: 0.7s; }
+        .stagger-8 { transition-delay: 0.8s; }
+        .section-pad { padding-left: 1.5rem; padding-right: 1.5rem; }
+        @media (min-width: 640px) { .section-pad { padding-left: 2rem; padding-right: 2rem; } }
+        @media (min-width: 1024px) { .section-pad { padding-left: 4rem; padding-right: 4rem; } }
+        @media (min-width: 1280px) { .section-pad { padding-left: 6rem; padding-right: 6rem; } }
+        .hover-lift { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.5s; }
+        .hover-lift:hover { transform: translateY(-4px); }
+        .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: rgba(255,255,255,0.4); font-weight: 500; }
+        .nav-link { position: relative; padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,0.5); transition: color 0.3s; border-radius: 0.5rem; }
+        .nav-link:hover, .nav-link.active { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.05); }
+        .mobile-menu { position: fixed; inset: 0; z-index: 40; background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .mobile-menu.open { opacity: 1; pointer-events: all; }
+        @keyframes scrollBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+        .scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .pulse-dot { animation: pulse 2s ease-in-out infinite; }
+        input, textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; padding: 0.75rem 1rem; color: white; width: 100%; transition: all 0.3s; outline: none; }
+        input:focus, textarea:focus { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.07); }
+        input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.3); }
+        .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 2rem; }
+        .arch-cell { aspect-ratio: 1; border-radius: 0.75rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; transition: all 0.5s; }
+        .arch-cell:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); }
+        .arch-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); transition: all 0.5s; }
+        .arch-cell:hover .arch-dot { background: rgba(74, 144, 217, 0.6); box-shadow: 0 0 12px rgba(74, 144, 217, 0.4); }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent">
+        <div class="section-pad">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <a href="#" class="text-xl font-semibold tracking-tight text-white/90 hover:text-white transition-colors">AC</a>
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#mission" class="nav-link">Mission</a>
+                    <a href="#systems" class="nav-link">Systems</a>
+                    <a href="#expertise" class="nav-link">Expertise</a>
+                    <a href="#research" class="nav-link">Research</a>
+                    <a href="#cases" class="nav-link">Cases</a>
+                    <a href="#vision" class="nav-link">Vision</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <a href="#contact" class="hidden lg:inline-flex px-5 py-2.5 bg-white text-matte-black rounded-full text-sm font-medium hover:bg-white/90 transition-colors">Let's Talk</a>
+                <button id="menu-btn" class="lg:hidden p-2 text-white/70">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="mobile-menu">
+        <button id="close-menu" class="absolute top-6 right-6 p-2 text-white/70">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <a href="#mission" class="text-2xl font-medium text-white/70 hover:text-white transition-colors mobile-link">Mission</a>
+        <a href="#systems" class="text-2xl font-medium text-white/70 hover:text-white transition-colors mobile-link">Systems</a>
+        <a href="#expertise" class="text-2xl font-medium text-white/70 hover:text-white transition-colors mobile-link">Expertise</a>
+        <a href="#research" class="text-2xl font-medium text-white/70 hover:text-white transition-colors mobile-link">Research</a>
+        <a href="#cases" class="text-2xl font-medium text-white/70 hover:text-white transition-colors mobile-link">Cases</a>
+        <a href="#vision" class="text-2xl font-medium text-white/70 hover:text-white transition-colors mobile-link">Vision</a>
+        <a href="#contact" class="text-2xl font-medium text-white/70 hover:text-white transition-colors mobile-link">Contact</a>
+    </div>
+
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <canvas id="neural-canvas"></canvas>
+            <div class="orb w-[600px] h-[600px] bg-electric-blue/20 -top-48 -left-48" style="animation-delay: 0s;"></div>
+            <div class="orb w-[500px] h-[500px] bg-violet-soft/15 top-1/2 -right-48" style="animation-delay: 2s;"></div>
+            <div class="orb w-[400px] h-[400px] bg-emerald-soft/10 bottom-0 left-1/3" style="animation-delay: 4s;"></div>
+        </div>
+
+        <div class="relative z-10 section-pad w-full max-w-7xl mx-auto text-center">
+            <div class="fade-in-up mb-8">
+                <span class="label inline-flex items-center gap-2 px-4 py-2 glass rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-soft pulse-dot"></span>
+                    AI Systems Engineer & Researcher
+                </span>
+            </div>
+
+            <h1 class="fade-in-up stagger-2 text-white mb-8 max-w-5xl mx-auto" style="font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.9; font-weight: 600; letter-spacing: -0.02em;">
+                Building intelligent<br>
+                <span class="text-gradient-blue">systems</span> for the<br>
+                next era of software.
+            </h1>
+
+            <p class="fade-in-up stagger-3 text-lg sm:text-xl text-white/50 max-w-2xl mx-auto mb-12 leading-relaxed">
+                Designing AI products that feel inevitable. From frontier model architecture to autonomous agents that reshape how humans and machines collaborate.
+            </p>
+
+            <div class="fade-in-up stagger-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#systems" class="px-8 py-4 bg-white text-matte-black rounded-full font-medium text-sm hover:bg-white/90 transition-colors">Explore My Work</a>
+                <a href="#contact" class="px-8 py-4 glass rounded-full font-medium text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors">Get in Touch</a>
+            </div>
+
+            <div class="fade-in-up stagger-5 mt-24 grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-16 max-w-3xl mx-auto">
+                <div class="text-center"><div class="text-2xl sm:text-3xl font-semibold text-white mb-1">8+</div><div class="text-xs sm:text-sm text-white/40">Years Experience</div></div>
+                <div class="text-center"><div class="text-2xl sm:text-3xl font-semibold text-white mb-1">50+</div><div class="text-xs sm:text-sm text-white/40">AI Systems Built</div></div>
+                <div class="text-center"><div class="text-2xl sm:text-3xl font-semibold text-white mb-1">12</div><div class="text-xs sm:text-sm text-white/40">Publications</div></div>
+                <div class="text-center"><div class="text-2xl sm:text-3xl font-semibold text-white mb-1">3</div><div class="text-xs sm:text-sm text-white/40">Patents Filed</div></div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
+            <div class="w-6 h-10 rounded-full border-2 border-white/20 flex items-start justify-center p-2">
+                <div class="w-1 h-2 rounded-full bg-white/60"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mission" class="relative py-32 sm:py-40 lg:py-48">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-0 w-[500px] h-[500px] bg-electric-blue/5 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-0 w-[400px] h-[400px] bg-violet-soft/5 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="relative z-10 section-pad max-w-7xl mx-auto">
+            <div class="fade-in-up max-w-3xl mb-24 sm:mb-32">
+                <span class="label mb-6 block">Philosophy</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-8 tracking-tight leading-[0.95]">
+                    I believe the next generation of software will be
+                    <span class="text-gradient-blue"> fundamentally different</span>.
+                </h2>
+                <p class="text-lg sm:text-xl text-white/50 leading-relaxed">
+                    Not because the technology is new, but because the way we think about building it has changed. AI is not a feature to bolt on—it is the substrate upon which everything else is built.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <div class="fade-in-up stagger-1 group">
+                    <div class="p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/60 group-hover:text-white transition-colors"><path d="M12 5c-3.5 0-6.5 2-8 5 1.5 3 4.5 5 8 5s6.5-2 8-5c-1.5-3-4.5-5-8-5Z"/><path d="M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-white mb-3">Intelligence-First Design</h3>
+                                <p class="text-sm sm:text-base text-white/50 leading-relaxed">Every system begins with the question: how does this make the AI smarter, more capable, and more aligned with human intent?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-2 group">
+                    <div class="p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/60 group-hover:text-white transition-colors"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-white mb-3">Radical Simplicity</h3>
+                                <p class="text-sm sm:text-base text-white/50 leading-relaxed">The most powerful AI systems are the ones that feel obvious in retrospect. Complexity is the enemy of reliability.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-3 group">
+                    <div class="p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/60 group-hover:text-white transition-colors"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-white mb-3">Human-Centered Autonomy</h3>
+                                <p class="text-sm sm:text-base text-white/50 leading-relaxed">Autonomous agents should amplify human agency, not replace it. The best AI disappears into the background of meaningful work.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-4 group">
+                    <div class="p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start gap-6">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/60 group-hover:text-white transition-colors"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-semibold text-white mb-3">Architectural Rigor</h3>
+                                <p class="text-sm sm:text-base text-white/50 leading-relaxed">Beautiful code and thoughtful abstractions are not luxuries—they are the foundation of systems that scale and evolve.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in-up mt-24 sm:mt-32 max-w-4xl mx-auto text-center">
+                <blockquote class="relative">
+                    <div class="text-4xl sm:text-5xl lg:text-6xl font-light text-white/10 absolute -top-8 -left-4">&ldquo;</div>
+                    <p class="text-xl sm:text-2xl lg:text-3xl font-light text-white/80 leading-relaxed italic">
+                        The goal is not to build AI that replaces humans, but to build AI that makes humans capable of things they never imagined possible.
+                    </p>
+                    <footer class="mt-8">
+                        <span class="label">— Alex Chen</span>
+                    </footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <section id="systems" class="relative py-32 sm:py-40 lg:py-48">
+        <div class="section-pad max-w-7xl mx-auto">
+            <div class="fade-in-up max-w-3xl mb-24 sm:mb-32">
+                <span class="label mb-6 block">Selected Systems</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-8 tracking-tight leading-[0.95]">
+                    Systems built at the
+                    <span class="text-gradient-blue"> frontier</span>.
+                </h2>
+                <p class="text-lg sm:text-xl text-white/50 leading-relaxed">
+                    Each project represents a fundamental bet on how AI should be architected, deployed, and experienced. Production-grade systems that push the boundaries of what is possible.
+                </p>
+            </div>
+
+            <div class="fade-in-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center mb-32 sm:mb-40">
+                <div class="lg:col-span-7">
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-electric-blue/20 to-transparent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
+                        <div class="relative glass rounded-3xl p-8 sm:p-12 overflow-hidden">
+                            <div class="relative aspect-[16/10] rounded-2xl bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/5 overflow-hidden">
+                                <div class="arch-grid">
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                </div>
+                            </div>
+                            <div class="mt-6 grid grid-cols-3 gap-4">
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">&lt;200ms</div><div class="text-xs text-white/40">Latency</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">94.2%</div><div class="text-xs text-white/40">Accuracy</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">2,400+</div><div class="text-xs text-white/40">Agents Deployed</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-electric-blue/10 flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-electric-blue"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">LLM Orchestration</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">Agent Architecture</span>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-3 tracking-tight">Cortex</h3>
+                    <p class="text-lg text-white/40 mb-6">Autonomous Agent Framework</p>
+                    <p class="text-base sm:text-lg text-white/50 leading-relaxed mb-8">
+                        A production-grade framework for building autonomous AI agents with multi-step reasoning, tool use, and self-correction capabilities. Powers enterprise workflows across finance, legal, and operations.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors group">
+                        View Case Study
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="fade-in-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center mb-32 sm:mb-40">
+                <div class="lg:col-span-5 lg:order-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-violet-soft/10 flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-violet-soft"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="5" r="1"/><circle cx="5" cy="19" r="1"/><line x1="12" y1="12" x2="19" y2="5"/><line x1="12" y1="12" x2="5" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">Knowledge Graphs</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">RAG</span>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-3 tracking-tight">Synapse</h3>
+                    <p class="text-lg text-white/40 mb-6">Neural Knowledge Graph</p>
+                    <p class="text-base sm:text-lg text-white/50 leading-relaxed mb-8">
+                        A real-time knowledge graph system that transforms unstructured enterprise data into queryable, reasoning-capable semantic networks. Enables LLMs to reason over complex organizational knowledge.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors group">
+                        View Case Study
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                </div>
+                <div class="lg:col-span-7 lg:order-2">
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-violet-soft/20 to-transparent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
+                        <div class="relative glass rounded-3xl p-8 sm:p-12 overflow-hidden">
+                            <div class="relative aspect-[16/10] rounded-2xl bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/5 overflow-hidden">
+                                <div class="arch-grid">
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                </div>
+                            </div>
+                            <div class="mt-6 grid grid-cols-3 gap-4">
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">50M+</div><div class="text-xs text-white/40">Entities</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">&lt;50ms</div><div class="text-xs text-white/40">Query Speed</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">99.7%</div><div class="text-xs text-white/40">Coverage</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center mb-32 sm:mb-40">
+                <div class="lg:col-span-7">
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-soft/20 to-transparent rounded-3xl blur-2xl opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
+                        <div class="relative glass rounded-3xl p-8 sm:p-12 overflow-hidden">
+                            <div class="relative aspect-[16/10] rounded-2xl bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/5 overflow-hidden">
+                                <div class="arch-grid">
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                </div>
+                            </div>
+                            <div class="mt-6 grid grid-cols-3 gap-4">
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">12K+</div><div class="text-xs text-white/40">Incidents Prevented</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">99.99%</div><div class="text-xs text-white/40">Uptime</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">45+</div><div class="text-xs text-white/40">Models Covered</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-soft/10 flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-emerald-soft"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">AI Safety</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">Alignment</span>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-3 tracking-tight">Sentinel</h3>
+                    <p class="text-lg text-white/40 mb-6">AI Safety & Alignment Platform</p>
+                    <p class="text-base sm:text-lg text-white/50 leading-relaxed mb-8">
+                        A comprehensive safety layer for production AI systems. Real-time monitoring, automated red-teaming, and alignment verification that ensures AI behavior remains within defined ethical and operational boundaries.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors group">
+                        View Case Study
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="fade-in-up grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                <div class="lg:col-span-5 lg:order-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/60"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3.25 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">Multimodal</span>
+                            <span class="px-3 py-1 text-xs font-medium bg-white/5 text-white/50 rounded-full border border-white/10">Vision-Language</span>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-3 tracking-tight">Lumen</h3>
+                    <p class="text-lg text-white/40 mb-6">Multimodal Reasoning Engine</p>
+                    <p class="text-base sm:text-lg text-white/50 leading-relaxed mb-8">
+                        A unified reasoning engine that processes and reasons across text, vision, audio, and structured data. Enables next-generation AI applications that understand the world the way humans do—holistically.
+                    </p>
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white transition-colors group">
+                        View Case Study
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                </div>
+                <div class="lg:col-span-7 lg:order-2">
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent rounded-3xl blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-700"></div>
+                        <div class="relative glass rounded-3xl p-8 sm:p-12 overflow-hidden">
+                            <div class="relative aspect-[16/10] rounded-2xl bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-white/5 overflow-hidden">
+                                <div class="arch-grid">
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                    <div class="arch-cell"><div class="arch-dot"></div></div>
+                                </div>
+                            </div>
+                            <div class="mt-6 grid grid-cols-3 gap-4">
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">4</div><div class="text-xs text-white/40">Modalities</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">SOTA</div><div class="text-xs text-white/40">Benchmark Score</div></div>
+                                <div class="text-center"><div class="text-lg sm:text-xl font-semibold text-white mb-1">7B</div><div class="text-xs text-white/40">Parameters</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" class="relative py-32 sm:py-40 lg:py-48">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-electric-blue/5 rounded-full blur-[150px]"></div>
+            <div class="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-violet-soft/5 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative z-10 section-pad max-w-7xl mx-auto">
+            <div class="fade-in-up max-w-3xl mb-24 sm:mb-32">
+                <span class="label mb-6 block">Technical Expertise</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-8 tracking-tight leading-[0.95]">
+                    Deep capabilities across the
+                    <span class="text-gradient-blue"> full AI stack</span>.
+                </h2>
+                <p class="text-lg sm:text-xl text-white/50 leading-relaxed">
+                    Eight years of building production AI systems has forged expertise that spans from low-level model optimization to high-level product architecture. Every layer matters.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5 mb-24">
+                <div class="fade-in-up stagger-1 group md:col-span-2 lg:col-span-2">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M12 5c-3.5 0-6.5 2-8 5 1.5 3 4.5 5 8 5s6.5-2 8-5c-1.5-3-4.5-5-8-5Z"/><path d="M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">LLM Architecture</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Deep expertise in transformer architectures, attention mechanisms, and model optimization. Experience with models from 7B to 70B parameters.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-2 group md:col-span-2 lg:col-span-1">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Agent Systems</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Designing autonomous agents with multi-step reasoning, tool use, and self-correction.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-3 group">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Vector & Graph DBs</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Pinecone, Weaviate, Neo4j, and custom vector stores with sub-50ms latency.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-4 group">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Cloud Infrastructure</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">AWS, GCP, Azure. Kubernetes-native deployments and GPU scheduling.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-5 group md:col-span-2">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">System Design</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Architecting distributed AI systems with event-driven patterns, CQRS, and saga orchestration. Handling millions of inference requests daily.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-6 group md:col-span-2 lg:col-span-1">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">AI Safety & Alignment</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">RLHF, DPO, constitutional AI, and automated red-teaming for production safety.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-7 group">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M12 2v4"/><path d="m5 5 2.8 2.8"/><path d="m19 5-2.8 2.8"/><path d="M12 12v8"/><path d="m5 19 2.8-2.8"/><path d="m19 19-2.8-2.8"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Performance Engineering</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">KV-cache optimization, speculative decoding, and model quantization.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-8 group">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">MLOps & CI/CD</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">End-to-end ML pipelines with Kubeflow, MLflow, and automated rollback.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-1 group md:col-span-2">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Full-Stack Engineering</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Next.js, TypeScript, Go, Python, Rust. Building the interfaces and APIs that make AI accessible to humans.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-2 group">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Model Fine-Tuning</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">LoRA, QLoRA, full fine-tuning, and domain adaptation for specialized domains.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-3 group md:col-span-2">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Expert</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">RAG & Knowledge Systems</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Advanced retrieval-augmented generation with hybrid search, reranking, and knowledge graph integration. Enterprise-grade accuracy.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-4 group">
+                    <div class="h-full p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500 hover-lift">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3.25 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Advanced</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-3">Multimodal AI</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Vision-language models, audio processing, and cross-modal reasoning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in-up">
+                <h3 class="text-2xl sm:text-3xl font-semibold text-white mb-12 text-center">Technology Stack</h3>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass rounded-2xl p-6">
+                        <h4 class="label mb-4">Languages</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Python</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">TypeScript</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Go</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Rust</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">SQL</span>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6">
+                        <h4 class="label mb-4">Frameworks</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">PyTorch</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">TensorFlow</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">LangChain</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">CrewAI</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">FastAPI</span>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6">
+                        <h4 class="label mb-4">Infrastructure</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Kubernetes</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Docker</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Terraform</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">AWS</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">GCP</span>
+                        </div>
+                    </div>
+                    <div class="glass rounded-2xl p-6">
+                        <h4 class="label mb-4">Data</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">PostgreSQL</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Redis</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Pinecone</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Neo4j</span>
+                            <span class="px-3 py-1.5 text-sm bg-white/5 text-white/60 rounded-lg border border-white/10 hover:bg-white/10 hover:text-white transition-colors">Kafka</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="relative py-32 sm:py-40 lg:py-48">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/3 left-0 w-[500px] h-[500px] bg-violet-soft/5 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative z-10 section-pad max-w-7xl mx-auto">
+            <div class="fade-in-up max-w-3xl mb-24 sm:mb-32">
+                <span class="label mb-6 block">Research & Thinking</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-8 tracking-tight leading-[0.95]">
+                    Contributing to the
+                    <span class="text-gradient-blue"> discourse</span>.
+                </h2>
+                <p class="text-lg sm:text-xl text-white/50 leading-relaxed">
+                    Research is not separate from building—it is the foundation. Every system I design is informed by first principles and validated against rigorous benchmarks.
+                </p>
+            </div>
+
+            <div class="mb-24">
+                <h3 class="fade-in-up text-xl sm:text-2xl font-semibold text-white mb-12 flex items-center gap-3">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/40"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Selected Publications
+                </h3>
+
+                <div class="space-y-6">
+                    <article class="fade-in-up stagger-1 group relative p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Paper</span>
+                                    <span class="text-xs text-white/30">NeurIPS 2024</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Featured</span>
+                                </div>
+                                <h4 class="text-lg sm:text-xl font-semibold text-white mb-2 group-hover:text-electric-blue transition-colors">Constitutional Reasoning in Large Language Models</h4>
+                                <p class="text-sm text-white/40 leading-relaxed max-w-2xl">A framework for embedding constitutional principles directly into model reasoning chains, achieving 23% improvement in alignment benchmarks.</p>
+                            </div>
+                            <a href="#" class="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40 group-hover:text-white transition-colors"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="fade-in-up stagger-2 group relative p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Paper</span>
+                                    <span class="text-xs text-white/30">ICML 2024</span>
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-electric-blue/10 text-electric-blue">Featured</span>
+                                </div>
+                                <h4 class="text-lg sm:text-xl font-semibold text-white mb-2 group-hover:text-electric-blue transition-colors">Speculative Decoding at Scale: Sub-100ms Inference for 70B Models</h4>
+                                <p class="text-sm text-white/40 leading-relaxed max-w-2xl">Novel speculative decoding architecture that achieves 8x speedup on production workloads without quality degradation.</p>
+                            </div>
+                            <a href="#" class="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40 group-hover:text-white transition-colors"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="fade-in-up stagger-3 group relative p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Paper</span>
+                                    <span class="text-xs text-white/30">arXiv preprint</span>
+                                </div>
+                                <h4 class="text-lg sm:text-xl font-semibold text-white mb-2 group-hover:text-electric-blue transition-colors">The Architecture of Autonomous Agents</h4>
+                                <p class="text-sm text-white/40 leading-relaxed max-w-2xl">A comprehensive taxonomy and design framework for building reliable autonomous agent systems in production environments.</p>
+                            </div>
+                            <a href="#" class="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40 group-hover:text-white transition-colors"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="fade-in-up stagger-4 group relative p-6 sm:p-8 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Paper</span>
+                                    <span class="text-xs text-white/30">CVPR 2024 Workshop</span>
+                                </div>
+                                <h4 class="text-lg sm:text-xl font-semibold text-white mb-2 group-hover:text-electric-blue transition-colors">Multimodal Reasoning: Beyond Token Boundaries</h4>
+                                <p class="text-sm text-white/40 leading-relaxed max-w-2xl">Cross-modal attention mechanisms that enable unified reasoning across vision, language, and structured data.</p>
+                            </div>
+                            <a href="#" class="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white/40 group-hover:text-white transition-colors"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <div>
+                    <h3 class="fade-in-up text-xl sm:text-2xl font-semibold text-white mb-8 flex items-center gap-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/40"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
+                        Talks & Keynotes
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div class="fade-in-up stagger-1 p-5 glass rounded-xl hover:bg-white/[0.06] transition-colors">
+                            <h4 class="text-base font-medium text-white mb-1">Building the Next Generation of AI Products</h4>
+                            <p class="text-sm text-white/40">AI Summit 2024 · San Francisco · 2024</p>
+                        </div>
+                        <div class="fade-in-up stagger-2 p-5 glass rounded-xl hover:bg-white/[0.06] transition-colors">
+                            <h4 class="text-base font-medium text-white mb-1">From Research to Production: Lessons from the Frontier</h4>
+                            <p class="text-sm text-white/40">NeurIPS Workshop · Vancouver · 2024</p>
+                        </div>
+                        <div class="fade-in-up stagger-3 p-5 glass rounded-xl hover:bg-white/[0.06] transition-colors">
+                            <h4 class="text-base font-medium text-white mb-1">The Future of Human-AI Collaboration</h4>
+                            <p class="text-sm text-white/40">SXSW · Austin · 2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="fade-in-up text-xl sm:text-2xl font-semibold text-white mb-8 flex items-center gap-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/40"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        Patents
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div class="fade-in-up stagger-1 p-5 glass rounded-xl hover:bg-white/[0.06] transition-colors">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <h4 class="text-base font-medium text-white mb-1">Dynamic Context Window Management for LLMs</h4>
+                                    <p class="text-sm text-white/40">US2024/XXXXXX</p>
+                                </div>
+                                <span class="flex-shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Pending</span>
+                            </div>
+                        </div>
+                        <div class="fade-in-up stagger-2 p-5 glass rounded-xl hover:bg-white/[0.06] transition-colors">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <h4 class="text-base font-medium text-white mb-1">Hierarchical Agent Orchestration System</h4>
+                                    <p class="text-sm text-white/40">US2024/XXXXXX</p>
+                                </div>
+                                <span class="flex-shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-white/5 text-white/50">Pending</span>
+                            </div>
+                        </div>
+                        <div class="fade-in-up stagger-3 p-5 glass rounded-xl hover:bg-white/[0.06] transition-colors">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <h4 class="text-base font-medium text-white mb-1">Real-Time Knowledge Graph Construction from Unstructured Data</h4>
+                                    <p class="text-sm text-white/40">US2023/XXXXXX</p>
+                                </div>
+                                <span class="flex-shrink-0 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-soft/10 text-emerald-soft">Granted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="relative py-32 sm:py-40 lg:py-48">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-electric-blue/3 rounded-full blur-[200px]"></div>
+        </div>
+
+        <div class="relative z-10 section-pad max-w-7xl mx-auto">
+            <div class="fade-in-up max-w-3xl mb-24 sm:mb-32">
+                <span class="label mb-6 block">Case Studies</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-8 tracking-tight leading-[0.95]">
+                    Real systems. Real
+                    <span class="text-gradient-blue"> impact</span>.
+                </h2>
+                <p class="text-lg sm:text-xl text-white/50 leading-relaxed">
+                    Selected engagements that demonstrate the breadth of problems I solve and the depth of impact I deliver. Every number is verified, every outcome is real.
+                </p>
+            </div>
+
+            <div class="fade-in-up mb-16 sm:mb-24">
+                <div class="glass rounded-3xl overflow-hidden">
+                    <div class="p-8 sm:p-12 pb-0">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                            <div>
+                                <span class="label mb-2 block">Finance</span>
+                                <h3 class="text-2xl sm:text-3xl font-semibold text-white">Autonomous Compliance Analysis</h3>
+                            </div>
+                            <span class="text-sm text-white/40">Fortune 500 Financial Services</span>
+                        </div>
+                        <p class="text-base sm:text-lg text-white/50 leading-relaxed max-w-3xl mb-8">
+                            Built an AI system that autonomously analyzes regulatory documents, identifies compliance gaps, and generates remediation plans. Reduced compliance review time from weeks to hours.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-electric-blue mb-4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">94%</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Time Reduction</div>
+                            <div class="text-xs text-white/30">From 3 weeks to 8 hours</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-electric-blue mb-4"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">97.3%</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Accuracy</div>
+                            <div class="text-xs text-white/30">vs 82% human baseline</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-electric-blue mb-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">40</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Analysts Freed</div>
+                            <div class="text-xs text-white/30">Redirected to strategic work</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-electric-blue mb-4"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">$2.4M</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Cost Savings</div>
+                            <div class="text-xs text-white/30">Annual savings</div>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-8 flex items-center justify-between border-t border-white/5">
+                        <span class="text-sm text-white/30">Case Study 01</span>
+                        <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white transition-colors group">
+                            Read Full Case Study
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in-up mb-16 sm:mb-24">
+                <div class="glass rounded-3xl overflow-hidden">
+                    <div class="p-8 sm:p-12 pb-0">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                            <div>
+                                <span class="label mb-2 block">Healthcare</span>
+                                <h3 class="text-2xl sm:text-3xl font-semibold text-white">Clinical Decision Intelligence</h3>
+                            </div>
+                            <span class="text-sm text-white/40">Leading Healthcare Provider</span>
+                        </div>
+                        <p class="text-base sm:text-lg text-white/50 leading-relaxed max-w-3xl mb-8">
+                            Developed a multimodal AI system that analyzes patient records, imaging, and lab results to assist clinicians in diagnosis and treatment planning. Deployed across 200+ facilities.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-emerald-soft mb-4"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">+18%</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Diagnostic Accuracy</div>
+                            <div class="text-xs text-white/30">Improvement over baseline</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-emerald-soft mb-4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">3x</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Triage Speed</div>
+                            <div class="text-xs text-white/30">Faster patient processing</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-emerald-soft mb-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">2,400</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Clinicians Supported</div>
+                            <div class="text-xs text-white/30">Daily active users</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-emerald-soft mb-4"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">500K+</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Lives Impacted</div>
+                            <div class="text-xs text-white/30">Patients per year</div>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-8 flex items-center justify-between border-t border-white/5">
+                        <span class="text-sm text-white/30">Case Study 02</span>
+                        <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white transition-colors group">
+                            Read Full Case Study
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in-up">
+                <div class="glass rounded-3xl overflow-hidden">
+                    <div class="p-8 sm:p-12 pb-0">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                            <div>
+                                <span class="label mb-2 block">E-Commerce</span>
+                                <h3 class="text-2xl sm:text-3xl font-semibold text-white">Intelligent Product Discovery</h3>
+                            </div>
+                            <span class="text-sm text-white/40">Global E-Commerce Platform</span>
+                        </div>
+                        <p class="text-base sm:text-lg text-white/50 leading-relaxed max-w-3xl mb-8">
+                            Created a semantic search and recommendation engine that understands natural language queries, visual preferences, and purchase intent. Powers search for 50M+ products.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-violet-soft mb-4"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">+34%</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Search Revenue</div>
+                            <div class="text-xs text-white/30">Conversion improvement</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-violet-soft mb-4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">&lt;80ms</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Query Latency</div>
+                            <div class="text-xs text-white/30">P99 response time</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-violet-soft mb-4"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">12M</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">Daily Searches</div>
+                            <div class="text-xs text-white/30">Active queries</div>
+                        </div>
+                        <div class="bg-matte-black p-6 sm:p-8">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-violet-soft mb-4"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            <div class="text-2xl sm:text-3xl font-semibold text-white mb-1">$180M</div>
+                            <div class="text-sm font-medium text-white/60 mb-1">GMV Impact</div>
+                            <div class="text-xs text-white/30">Annual incremental</div>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-8 flex items-center justify-between border-t border-white/5">
+                        <span class="text-sm text-white/30">Case Study 03</span>
+                        <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-white/60 hover:text-white transition-colors group">
+                            Read Full Case Study
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="relative py-32 sm:py-40 lg:py-48">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-electric-blue/5 rounded-full blur-[150px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-violet-soft/5 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative z-10 section-pad max-w-7xl mx-auto">
+            <div class="fade-in-up max-w-3xl mb-24 sm:mb-32">
+                <span class="label mb-6 block">Vision</span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-8 tracking-tight leading-[0.95]">
+                    Where I believe AI is
+                    <span class="text-gradient-blue"> heading</span>.
+                </h2>
+                <p class="text-lg sm:text-xl text-white/50 leading-relaxed">
+                    The future is not something that happens to us. It is something we build. These are the convictions that guide every system I design and every line of code I write.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <div class="fade-in-up stagger-1 group">
+                    <div class="h-full p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-white/10 transition-colors">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-4">The Intelligence Layer</h3>
+                        <p class="text-base text-white/40 leading-relaxed">Within five years, every application will have an intelligence layer. Not as a chatbot sidebar, but as the core reasoning engine that transforms how software works. I am building the primitives for this future.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-2 group">
+                    <div class="h-full p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-white/10 transition-colors">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.93A9.88 9.88 0 0 1 12 5c0-3 0-3 0-3s0 0 0 0a9.88 9.88 0 0 1 1 3.07 22 22 0 0 1 2 3.93l-3 3"/><path d="M19.5 16.5c1.5 1.26 2 5 2 5s-3.74-.5-5-2c-.71-.84-.7-2.13.09-2.91a2.18 2.18 0 0 1 2.91-.09z"/></svg>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-4">Autonomous Agents as Infrastructure</h3>
+                        <p class="text-base text-white/40 leading-relaxed">Agents will become as fundamental to software as databases are today. They will handle complex workflows, make contextual decisions, and operate with the reliability of traditional infrastructure.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-3 group">
+                    <div class="h-full p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-white/10 transition-colors">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-4">Democratizing AI Capability</h3>
+                        <p class="text-base text-white/40 leading-relaxed">The most powerful AI should not be locked behind API keys and enterprise contracts. I am committed to open research, open-source tooling, and making frontier capabilities accessible to builders everywhere.</p>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-4 group">
+                    <div class="h-full p-8 sm:p-10 glass rounded-2xl hover:bg-white/[0.06] transition-all duration-500">
+                        <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-8 group-hover:bg-white/10 transition-colors">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50 group-hover:text-white/80 transition-colors"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-semibold text-white mb-4">Human-Centered AI</h3>
+                        <p class="text-base text-white/40 leading-relaxed">Technology should enhance human flourishing, not diminish it. Every system I build is evaluated against this principle: does it make people more capable, more creative, more free? If not, it is not worth building.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in-up mt-24 sm:mt-32 text-center max-w-4xl mx-auto">
+                <div class="glass rounded-3xl p-12 sm:p-16">
+                    <p class="text-xl sm:text-2xl lg:text-3xl font-light text-white/80 leading-relaxed mb-8">
+                        &ldquo;The most exciting thing about AI is not what it can do today, but what it enables us to imagine for tomorrow.&rdquo;
+                    </p>
+                    <div class="flex items-center justify-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                            <span class="text-lg font-semibold text-white">AC</span>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-sm font-medium text-white">Alex Chen</div>
+                            <div class="text-xs text-white/40">AI Systems Engineer & Researcher</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="relative py-32 sm:py-40 lg:py-48">
+        <div class="absolute inset-0">
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-electric-blue/5 rounded-full blur-[200px]"></div>
+        </div>
+
+        <div class="relative z-10 section-pad max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+                <div class="fade-in-up">
+                    <span class="label mb-6 block">Contact</span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-white mb-8 tracking-tight leading-[0.95]">
+                        Let's build<br>
+                        <span class="text-gradient-blue">something</span><br>
+                        extraordinary.
+                    </h2>
+                    <p class="text-lg sm:text-xl text-white/50 leading-relaxed mb-12">
+                        I am selectively available for advisory roles, strategic consulting, and ambitious product collaborations. If you are working on something that pushes the frontier, I would love to hear about it.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-sm text-white/40 mb-1">Email</div>
+                                <a href="mailto:alex@example.com" class="text-white hover:text-electric-blue transition-colors">alex@example.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-white/50"><path d="M20 10c0 6-8 12-8 12s-8-6-8-10V5l8-3 8 3v7Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-sm text-white/40 mb-1">Location</div>
+                                <span class="text-white">San Francisco, CA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in-up mt-12 inline-flex items-center gap-3 px-5 py-3 glass rounded-full">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-soft pulse-dot"></span>
+                        <span class="text-sm text-white/70">Currently accepting new projects</span>
+                    </div>
+                </div>
+
+                <div class="fade-in-up stagger-2">
+                    <form id="contact-form" class="glass rounded-3xl p-8 sm:p-10">
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-white/60 mb-2">Name</label>
+                                    <input type="text" id="name" name="name" required placeholder="Your name" />
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-white/60 mb-2">Email</label>
+                                    <input type="email" id="email" name="email" required placeholder="you@company.com" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-white/60 mb-2">Subject</label>
+                                <input type="text" id="subject" name="subject" required placeholder="What is this about?" />
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-white/60 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full flex items-center justify-center gap-2 px-8 py-4 bg-white text-matte-black rounded-full font-medium text-sm hover:bg-white/90 transition-colors">
+                                Send Message
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative border-t border-white/5">
+        <div class="section-pad py-20 sm:py-32">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 mb-20">
+                    <div class="lg:col-span-5">
+                        <h3 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-6">
+                            Let's build the<br>
+                            <span class="text-gradient-blue">next era</span> together.
+                        </h3>
+                        <p class="text-base sm:text-lg text-white/50 leading-relaxed mb-8 max-w-md">
+                            Open to collaborations, advisory roles, and ambitious projects at the intersection of AI and product.
+                        </p>
+                        <a href="mailto:alex@example.com" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-matte-black rounded-full font-medium text-sm hover:bg-white/90 transition-colors">
+                            Start a Conversation
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+                        <div>
+                            <h4 class="label mb-6">Navigation</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#mission" class="text-white/50 hover:text-white transition-colors text-sm">Mission</a></li>
+                                <li><a href="#systems" class="text-white/50 hover:text-white transition-colors text-sm">Systems</a></li>
+                                <li><a href="#expertise" class="text-white/50 hover:text-white transition-colors text-sm">Expertise</a></li>
+                                <li><a href="#research" class="text-white/50 hover:text-white transition-colors text-sm">Research</a></li>
+                                <li><a href="#cases" class="text-white/50 hover:text-white transition-colors text-sm">Cases</a></li>
+                                <li><a href="#vision" class="text-white/50 hover:text-white transition-colors text-sm">Vision</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="label mb-6">Connect</h4>
+                            <ul class="space-y-3">
+                                <li><a href="https://github.com" target="_blank" class="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm group"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-50 group-hover:opacity-100 transition-opacity"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a></li>
+                                <li><a href="https://twitter.com" target="_blank" class="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm group"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-50 group-hover:opacity-100 transition-opacity"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>Twitter</a></li>
+                                <li><a href="https://linkedin.com" target="_blank" class="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm group"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-50 group-hover:opacity-100 transition-opacity"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+                                <li><a href="mailto:alex@example.com" class="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm group"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-50 group-hover:opacity-100 transition-opacity"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="label mb-6">Resources</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="text-white/50 hover:text-white transition-colors text-sm">Blog</a></li>
+                                <li><a href="#" class="text-white/50 hover:text-white transition-colors text-sm">Publications</a></li>
+                                <li><a href="#" class="text-white/50 hover:text-white transition-colors text-sm">Talks</a></li>
+                                <li><a href="#" class="text-white/50 hover:text-white transition-colors text-sm">Open Source</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-white/30">© 2024 Alex Chen. All rights reserved.</p>
+                    <div class="flex items-center gap-6">
+                        <a href="#" class="text-xs text-white/30 hover:text-white/60 transition-colors">Privacy</a>
+                        <a href="#" class="text-xs text-white/30 hover:text-white/60 transition-colors">Terms</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Neural Background Animation
+        (function() {
+            const canvas = document.getElementById('neural-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let animationId;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                const count = Math.min(80, Math.floor(window.innerWidth / 20));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        vy: (Math.random() - 0.5) * 0.3,
+                        radius: Math.random() * 1.5 + 0.5,
+                        opacity: Math.random() * 0.3 + 0.1,
+                    });
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(200, 200, 220, ${p.opacity})`;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(200, 200, 220, ${0.08 * (1 - dist / 150)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                });
+
+                animationId = requestAnimationFrame(draw);
+            }
+
+            resize();
+            createParticles();
+            draw();
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+        })();
+
+        // Scroll Animations
+        (function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1,
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+        })();
+
+        // Navigation Scroll Effect
+        (function() {
+            const navbar = document.getElementById('navbar');
+
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.scrollY;
+
+                if (currentScroll > 50) {
+                    navbar.classList.add('bg-matte-black/80', 'backdrop-blur-2xl', 'border-b', 'border-white/5');
+                    navbar.classList.remove('bg-transparent');
+                } else {
+                    navbar.classList.remove('bg-matte-black/80', 'backdrop-blur-2xl', 'border-b', 'border-white/5');
+                    navbar.classList.add('bg-transparent');
+                }
+            });
+        })();
+
+        // Mobile Menu
+        (function() {
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+
+            mobileLinks.forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+        })();
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start',
+                    });
+                }
+            });
+        });
+
+        // Contact Form
+        (function() {
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+
+                btn.innerHTML = '<div class="w-5 h-5 border-2 border-matte-black/30 border-t-matte-black rounded-full animate-spin"></div> Sending...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    form.innerHTML = `
+                        <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#5bb5a0" stroke-width="2" class="mb-6"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <h3 class="text-2xl font-semibold text-white mb-4">Message Sent</h3>
+                            <p class="text-white/50">Thank you for reaching out. I will get back to you within 24 hours.</p>
+                        </div>
+                    `;
+                }, 1500);
+            });
+        })();
+
+        // Active Navigation Link
+        (function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0,
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach((link) => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach((section) => observer.observe(section));
+        })();
+    </script>
+</body>
+</html>
